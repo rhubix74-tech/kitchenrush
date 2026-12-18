@@ -4634,15 +4634,37 @@ var gx=performance.now(),Fn=0,_x=null,mm=0;function jx(i){requestAnimationFrame(
     }
     Qd(dx, dy, k);
   }
-  const PZ_TOPS = {
-    pepperoni: { n: "Pepperoni", c: "#b5342a" },
-    sausage: { n: "Sausage", c: "#7b4a2c" },
-    mushroom: { n: "Mushroom", c: "#d8cdb8" },
-    pepper: { n: "Green pepper", c: "#3f9a3a" },
-    olive: { n: "Black olive", c: "#25252a" },
-    onion: { n: "Red onion", c: "#b873c2" },
-  };
-  const PZ_KEYS = Object.keys(PZ_TOPS);
+  /* ---- ingredient tables (unlock by shift/day) ---- */
+  const PZ_T = [
+    ["pepperoni","Pepperoni","#b5342a","d"],["sausage","Italian sausage","#7b4a2c","c"],["mushroom","Mushrooms","#d8cdb8","m"],["pepper","Green bell peppers","#3f9a3a","r"],["olive","Black olives","#25252a","r"],["onion","Red onions","#b873c2","k"],
+    ["beef","Beef","#6b3b2a","c"],["gbeef","Ground beef / hamburger","#5a3322","o"],["pork","Pork topping","#c98f7a","c"],["baconp","Bacon pieces","#a8442f","o"],["bacons","Bacon strips","#b34a32","s"],["baconh","Hardwood-smoked bacon","#8e3a26","s"],["ham","Ham","#e79a9a","q"],["hamr","Slow-roasted ham","#d98080","q"],["chicken","Chicken","#f0dcb0","c"],["chickeng","Grilled chicken","#d9b27a","c"],["chickens","Chicken strips","#e6c58f","s"],["meatball","Meatballs","#7a4430","b"],["meatballc","Classic meatballs","#6a3a28","b"],["salami","Premium salami","#9e2b2b","d"],["anchovy","Anchovies","#6e6a5c","a"],["shrimp","Shrimp","#f29a7f","h"],["shrimpw","White shrimp","#f6c2b0","h"],["porks","Pork sausage","#b0745a","c"],
+    ["bellr","Red bell peppers","#d63a2f","r"],["greenp","Green peppers","#4aa23f","r"],["onionw","White onions","#eee0f0","k"],["oniony","Yellow onions","#f0d878","k"],["olivem","Mediterranean black olives","#3a2a3a","r"],["oliveg","Green olives","#8a9a3a","r"],["jalap","Jalape\u00f1o peppers","#5fae3a","r"],["banana","Banana peppers","#e8d36a","r"],["peruv","Peruvian cherry peppers","#e0653a","b"],["cherryp","Cherry peppers","#c8203a","b"],["pine","Pineapple","#f5d84a","t"],["tomato","Tomatoes","#e0472f","v"],["roma","Diced Roma tomatoes","#d23a28","q"],["spinach","Fresh spinach","#2e7d32","l"],["spinb","Baby spinach","#4caf50","l"],["rroast","Roasted red peppers","#c4342a","k"],["hotp","Hot peppers","#e53a1a","k"],
+    ["xmozz","Extra mozzarella","#fff5d0","p"],["parmt","Parmesan","#f4e7b0","p"],["romanot","Romano","#efe0a8","p"],["blendt","Seasoned cheese blends","#f0d890","p"],["garlic","Garlic","#f6f0d6","g"],["herbs","Italian herbs","#3f7a2f","e"],
+  ];
+  const PZ_TOPS = {};
+  {
+    const base = PZ_T.slice(0, 6), M = PZ_T.slice(6, 24), V = PZ_T.slice(24, 41), F = PZ_T.slice(41), ord = [];
+    for (let i = 0; i < M.length; i++) {
+      ord.push(M[i]);
+      V[i] && ord.push(V[i]);
+      i % 3 === 2 && F.length && ord.push(F.shift());
+    }
+    F.forEach((x) => ord.push(x));
+    base.forEach((r) => (PZ_TOPS[r[0]] = { n: r[1], c: r[2], s: r[3], d: 1 }));
+    ord.forEach((r, i) => (PZ_TOPS[r[0]] = { n: r[1], c: r[2], s: r[3], d: 2 + Math.floor(i / 3) }));
+  }
+  const PZ_SAU = {}, PZ_CHE = {};
+  [
+    ["classic","Classic pizza sauce","#b3201a"],["marinara","Classic marinara","#a31a16"],["crushed","Premium crushed tomato sauce","#c23a22"],["sweet","Sweet pizza sauce","#d0402a"],["gpar","Garlic Parmesan sauce","#efe3c0"],["cgpar","Creamy Garlic Parmesan sauce","#f4ecd2"],["buffalo","Buffalo sauce","#e0561a"],["bbq","Barbecue sauce","#6a2a14"],["hbbq","Honey BBQ sauce","#8a3a14"],["hsri","Honey Sriracha sauce","#d4551a"],["ranch","Ranch sauce","#f5f2e8"],["smoke","Smokehouse BBQ sauce","#4a1e10"],["pesto","Pesto sauce","#4f8a2c"],["natural","Natural pizza sauce","#b8402a"],["butter","Indian Butter sauce","#e0782a"],
+  ].forEach((r, i) => (PZ_SAU[r[0]] = { n: r[1], c: r[2], d: 1 + i }));
+  [
+    ["mozz","Mozzarella","#ffffff","#000000","#f2d98a"],["pmozz","Pizza mozzarella","#fff0c0","#000000","#eccf7a"],["fmozz","Fresh mozzarella","#ffffff","#4a4640","#fff6e0"],["cheddar","Cheddar","#ffb04a","#000000","#f0a830"],["provo","Provolone","#fff3cf","#1a1710","#f6e9c0"],["parm","Parmesan","#ffffff","#2e2a1e","#f4e7b0"],["romano","Romano","#fffbe0","#26221a","#efe0a8"],["asiago","Asiago","#fff0b8","#1c1810","#f1dca0"],["feta","Feta","#ffffff","#55524a","#fffdf4"],["cream","Cream cheese","#ffffff","#504c44","#fffaf2"],["stringm","String mozzarella","#fff6d8","#1a1810","#fff4cc"],["cblend","Cheddar cheese blend","#ffc060","#000000","#eaa63a"],["jack","Monterey Jack","#ffffff","#201c12","#f8ecb8"],["pr","Parmesan-Romano seasoning blend","#fff4c8","#2a2618","#f2e5ac"],
+  ].forEach((r, i) => (PZ_CHE[r[0]] = { n: r[1], t: r[2], e: r[3], c: r[4], d: 1 + i }));
+  const PZ_KEYS = PZ_T.slice(0, 6).map((r) => r[0]); /* the six starter toppings keep their 3D bins */
+  const pzDay = () => (PZ ? (PZ.sb ? 99 : PZ.shift) : 1);
+  const pzUn = (o) => Object.keys(o).filter((k) => o[k].d <= pzDay());
+  const pzStuffOn = () => pzDay() >= 10;
+  const pzDesc = (o) => [PZ_SAU[o.sauce || "classic"].n, PZ_CHE[o.cheese || "mozz"].n + (o.stuff ? " + stuffed crust (" + PZ_CHE[o.stuff].n + ")" : ""), o.tops.length ? o.tops.map((k) => PZ_TOPS[k].n).join(", ") : "no toppings"].join(" | ") + " pizza";
   const pzScore = (v, lo2, hi, k) => Math.max(0, Math.round(100 - (v < lo2 ? lo2 - v : v > hi ? v - hi : 0) * k));
   const pzList = (a) => (a.length ? a.map((k) => PZ_TOPS[k].n).join(", ") : "Cheese");
   const pzLerpC = (a, b, t) => new Kt.Color(a).lerp(new Kt.Color(b), Math.max(0, Math.min(1, t)));
@@ -4676,53 +4698,40 @@ var gx=performance.now(),Fn=0,_x=null,mm=0;function jx(i){requestAnimationFrame(
       m = {
         crust: new ui({ color: "#e8c68e", roughness: 0.85 }),
         sauce: new ui({ color: "#b3201a", roughness: 0.4 }),
-        cheese: new ui({ color: "#ffffff", map: pzCheeseTex(), roughness: 0.5 }),
+        cheese: new ui({ color: "#ffffff", map: pzCheeseTex(), roughness: 0.5 }), stuff: new ui({ color: "#f2d98a", roughness: 0.6 }),
       };
     const crust = se(R, R, 0.024, m.crust, 0, 0.012, 0, g, 40);
     const rim = Ie(new Kt.TorusGeometry(R - 0.004, 0.021, 8, 40), m.crust, 0, 0.022, 0, g);
-    rim.rotation.x = Math.PI / 2;
-    rim.castShadow = !1;
+    rim.rotation.x = Math.PI / 2; rim.castShadow = !1; const stuff = Ie(new Kt.TorusGeometry(R - 0.004, 0.015, 8, 40), m.stuff, 0, 0.034, 0, g); stuff.rotation.x = Math.PI / 2; stuff.castShadow = !1; stuff.visible = !1;
     const sauce = se(R - 0.03, R - 0.03, 0.004, m.sauce, 0, 0.026, 0, g, 36);
     const cheese = se(R - 0.034, R - 0.034, 0.005, m.cheese, 0, 0.031, 0, g, 36);
     const tops = me(g);
-    g.userData = { m, sauce, cheese, tops, R, nt: 0 };
+    g.userData = { m, sauce, cheese, tops, R, nt: 0, stuff };
     return g;
   }
   function pzTopMesh(k) {
-    const c = PZ_TOPS[k].c,
-      m = Mt(c, { roughness: 0.55 });
-    let o;
-    if (k === "pepperoni") {
-      o = me();
-      se(0.05, 0.05, 0.008, m, 0, 0, 0, o, 18);
-      [
-        [0.015, 0.01],
-        [-0.02, 0.012],
-        [0.005, -0.02],
-      ].forEach(([x, z]) => Ge(0.006, Mt("#7d1f18"), x, 0.005, z, o, 6));
-    } else if (k === "sausage") {
-      o = me();
-      [
-        [0, 0],
-        [0.025, 0.012],
-        [-0.015, 0.025],
-      ].forEach(([x, z]) => (Ge(0.02, m, x, 0.012, z, o, 8).scale.y = 0.7));
-    } else if (k === "mushroom") {
-      o = me();
-      Ge(0.032, m, 0, 0.014, 0, o, 10).scale.set(1, 0.45, 0.85);
-      xt(0.012, 0.008, 0.03, m, 0, 0.01, 0.02, o);
-    } else if (k === "pepper") {
-      o = Ie(new Kt.TorusGeometry(0.028, 0.007, 6, 14), m);
-      o.rotation.x = Math.PI / 2;
-      o.position.y = 0.01;
-    } else if (k === "olive") {
-      o = Ie(new Kt.TorusGeometry(0.02, 0.009, 6, 12), m);
-      o.rotation.x = Math.PI / 2;
-      o.position.y = 0.01;
-    } else {
-      o = Ie(new Kt.TorusGeometry(0.034, 0.004, 5, 14, 4.4), m);
-      o.rotation.x = Math.PI / 2;
-      o.position.y = 0.008;
+    const T = PZ_TOPS[k], m = Mt(T.c, { roughness: 0.55 }), o = me(), dk = Mt("#3a120c"),
+      ring = (r, t, arc) => { const q = Ie(arc ? new Kt.TorusGeometry(r, t, 5, 14, arc) : new Kt.TorusGeometry(r, t, 6, 14), m); q.rotation.x = Math.PI / 2; q.position.y = 0.01; o.add(q); return q; },
+      sp = (r, x, z, sy) => { const q = Ge(r, m, x, 0.012, z, o, 8); q.scale.y = sy || 0.7; return q; },
+      bx = (w, h, d, x, z, mm) => xt(w, h, d, mm || m, x, 0.008, z, o);
+    switch (T.s) {
+      case "d": se(0.05, 0.05, 0.008, m, 0, 0, 0, o, 18); [[0.015, 0.01], [-0.02, 0.012], [0.005, -0.02], [-0.012, -0.012]].forEach(([x, z]) => Ge(0.006, dk, x, 0.005, z, o, 6)); break;
+      case "c": sp(0.02, 0, 0); sp(0.02, 0.025, 0.012); sp(0.02, -0.015, 0.025); break;
+      case "o": [[0, 0], [0.02, 0.01], [-0.018, 0.012], [0.006, -0.02], [-0.01, -0.016]].forEach(([x, z]) => sp(0.011, x, z, 0.8)); break;
+      case "s": bx(0.08, 0.007, 0.016, 0, 0).rotation.y = 0.3; break;
+      case "r": ring(/olive/i.test(T.n) ? 0.02 : 0.028, /olive/i.test(T.n) ? 0.009 : 0.007); break;
+      case "k": ring(0.034, 0.005, 4.4); break;
+      case "l": { const q = Ge(0.026, m, 0, 0.008, 0, o, 8); q.scale.set(1, 0.2, 0.6); q.rotation.y = 0.6; break; }
+      case "p": [[0, 0], [0.02, 0.012], [-0.018, 0.016], [0.01, -0.02], [-0.014, -0.012]].forEach(([x, z]) => bx(0.009, 0.004, 0.009, x, z)); break;
+      case "g": [[0, 0], [0.018, 0.01], [-0.016, 0.014], [0.008, -0.018]].forEach(([x, z]) => bx(0.012, 0.005, 0.012, x, z)); break;
+      case "e": [[0, 0], [0.02, 0.01], [-0.02, 0.012], [0.01, -0.02], [-0.01, -0.012], [0.025, -0.015]].forEach(([x, z]) => bx(0.006, 0.003, 0.012, x, z)); break;
+      case "b": sp(/Peruvian|Cherry/.test(T.n) ? 0.016 : 0.024, 0, 0, 1); break;
+      case "h": ring(0.02, 0.008, 4.2); break;
+      case "a": bx(0.065, 0.004, 0.01, 0, 0); break;
+      case "t": { const q = Ie(new Kt.CylinderGeometry(0.03, 0.03, 0.008, 3), m); q.position.y = 0.006; o.add(q); break; }
+      case "q": [[0, 0], [0.018, 0.012], [-0.014, 0.018]].forEach(([x, z]) => bx(0.014, 0.012, 0.014, x, z)); break;
+      case "v": se(0.03, 0.03, 0.006, m, 0, 0.004, 0, o, 14); se(0.02, 0.02, 0.007, Mt("#ff8a70"), 0, 0.005, 0, o, 12); break;
+      default: Ge(0.032, m, 0, 0.014, 0, o, 10).scale.set(1, 0.45, 0.85); xt(0.012, 0.008, 0.03, m, 0, 0.01, 0.02, o);
     }
     return o;
   }
@@ -4749,14 +4758,14 @@ var gx=performance.now(),Fn=0,_x=null,mm=0;function jx(i){requestAnimationFrame(
     }
     const b = bake || 0;
     u.m.crust.color.copy(b < 100 ? pzLerpC("#e8c68e", "#c9893b", b / 100) : pzLerpC("#c9893b", "#2a160c", (b - 100) / 55));
-    u.m.cheese.color.copy(
-      b < 60
-        ? new Kt.Color("#ffffff")
-        : b < 100
-          ? pzLerpC("#ffffff", "#f0b84a", (b - 60) / 40)
-          : pzLerpC("#f0b84a", "#4a2a10", (b - 100) / 55),
-    );
-    u.m.sauce.color.copy(pzLerpC("#b3201a", "#5a1008", b / 130));
+    {
+      const S0 = PZ_SAU[v.sk] || PZ_SAU.classic, C0 = PZ_CHE[v.ck] || PZ_CHE.mozz, tint = new Kt.Color(C0.t), gold = new Kt.Color("#f0b84a"), burnt = new Kt.Color("#4a2a10");
+      u.m.cheese.color.copy(b < 60 ? tint : b < 100 ? tint.clone().lerp(gold, (b - 60) / 40) : gold.clone().lerp(burnt, Math.min(1, (b - 100) / 55)));
+      u.m.cheese.emissive.copy(new Kt.Color(C0.e)).multiplyScalar(b < 60 ? 1 : Math.max(0, 1 - (b - 60) / 40));
+      u.m.sauce.color.copy(new Kt.Color(S0.c)).multiplyScalar(1 - Math.min(0.7, b / 190));
+      u.stuff.visible = !!v.stuff;
+      if (v.stuff) u.m.stuff.color.copy(new Kt.Color(PZ_CHE[v.stuff].c)).lerp(new Kt.Color(b < 100 ? "#e0a040" : "#3a2010"), Math.min(1, b / 130));
+    }
   }
 
   /* ---------- world ---------- */
@@ -5520,8 +5529,7 @@ var gx=performance.now(),Fn=0,_x=null,mm=0;function jx(i){requestAnimationFrame(
   }
   function pzNewShift() {
     const p = PZ;
-    p.shift++;
-    p.clock = DAYLEN;
+    p.shift++; p.selS = p.selS || "classic"; p.selC = p.selC || "mozz"; p.clock = DAYLEN;
     p.spawn = 2;
     p.closing = !1;
     p.served = 0;
@@ -5535,16 +5543,12 @@ var gx=performance.now(),Fn=0,_x=null,mm=0;function jx(i){requestAnimationFrame(
     pzTray3D();
     Dx();
     of("counter", 0, -0.3);
-    I.live = !0;
-    Fe.door();
-  }
-  function pzOrder() {
-    const p = PZ,
-      mx = p.sb ? 3 : Math.min(3, 1 + p.shift),
-      nt = [0, 1, 1, 2, 2, 3][Q_(6)] % (mx + 1),
-      tops = [...PZ_KEYS].sort(() => Math.random() - 0.5).slice(0, nt);
+    I.live = !0; Fe.door(); pzDrawerRefresh(); pzUnlockNote(); } function pzUnlockNote() { const p = PZ; if (p.sb || p.shift < 2) return; const nw = (o) => Object.keys(o).filter((k) => o[k].d === p.shift).map((k) => o[k].n), a = nw(PZ_TOPS), b = nw(PZ_SAU), c = nw(PZ_CHE), st = p.shift === 10; if (!a.length && !b.length && !c.length && !st) return; $d(`<h2>Day ${p.shift}</h2><p>New ingredients unlocked today:</p>${a.length ? "<h3>Toppings</h3><p>" + a.join(", ") + "</p>" : ""}${b.length ? "<h3>Sauce</h3><p>" + b.join(", ") + "</p>" : ""}${c.length ? "<h3>Cheese</h3><p>" + c.join(", ") + "</p>" : ""}${st ? "<h3>Stuffed crust</h3><p>Customers can now ask for a cheese-stuffed crust. Pick the crust cheese in the prep menu before you add sauce.</p>" : ""}`, "Let’s cook", () => { I.live = !0; }); } function pzOrder() {
+    const p = PZ, mx = p.sb ? 3 : Math.min(3, 1 + p.shift), nt = [0, 1, 1, 2, 2, 3][Q_(6)] % (mx + 1),
+      tops = pzUn(PZ_TOPS).sort(() => Math.random() - 0.5).slice(0, nt), ch = pzUn(PZ_CHE);
     return {
-      tops,
+      tops, sauce: lo(pzUn(PZ_SAU)), cheese: lo(ch),
+      stuff: pzStuffOn() && Math.random() < (p.sb ? 0.5 : 0.35) ? lo(ch) : null,
       sticks: Math.random() < (p.sb ? 0.6 : 0.4) ? { cups: 1 + Q_(2) } : null,
       drink: Math.random() < (p.sb ? 0.85 : 0.65) ? { k: lo(Object.keys(fs).filter((k) => k !== "K.K Cherry")), ice: Math.random() < 0.7 } : null,
     };
@@ -5561,7 +5565,7 @@ var gx=performance.now(),Fn=0,_x=null,mm=0;function jx(i){requestAnimationFrame(
     mdl.g.position.copy(Um);
     Xt.add(mdl.g);
     const o = pzOrder(),
-      max = Math.round((100 + o.tops.length * 14 + (o.sticks ? 25 : 0) + (o.drink ? 12 : 0)) * waitMul()),
+      max = Math.round((100 + o.tops.length * 14 + (o.sticks ? 25 : 0) + (o.drink ? 12 : 0) + (o.stuff ? 18 : 0) + (o.sauce !== "classic" ? 6 : 0) + (o.cheese !== "mozz" ? 6 : 0)) * waitMul()),
       s = Ox[n];
     const b = me(Xt);
     ln(nm, 0.62, 0.19, "#fff6df", "#2b1408", b, 0, 0.12, 0);
@@ -5616,7 +5620,7 @@ var gx=performance.now(),Fn=0,_x=null,mm=0;function jx(i){requestAnimationFrame(
     tn();
   }
   function pzPrice(o) {
-    return 7 + o.tops.length * 1.2 + (o.sticks ? 4 + 0.5 * o.sticks.cups : 0) + (o.drink ? 2 : 0);
+    return 7 + o.tops.length * 1.2 + (o.sauce !== "classic" ? 0.6 : 0) + (o.cheese !== "mozz" ? 0.6 : 0) + (o.stuff ? 2.5 : 0) + (o.sticks ? 4 + 0.5 * o.sticks.cups : 0) + (o.drink ? 2 : 0);
   }
   function pzLines(o, tray) {
     const out = [];
@@ -5626,12 +5630,12 @@ var gx=performance.now(),Fn=0,_x=null,mm=0;function jx(i){requestAnimationFrame(
         .map((t) => {
           const miss = o.tops.filter((x) => !t.tops.includes(x)).length,
             ex = t.tops.filter((x) => !o.tops.includes(x)).length;
-          return { t, s: Math.round(t.q * Math.max(0, 1 - 0.35 * (miss + ex))) };
+          let f = Math.max(0, 1 - 0.35 * (miss + ex)); const v = t.vis || {}, st = v.stuff || null, so = o.stuff || null; if ((v.sk || "classic") !== (o.sauce || "classic")) f *= 0.75; if ((v.ck || "mozz") !== (o.cheese || "mozz")) f *= 0.8; if (so !== st) f *= so ? (st ? 0.8 : 0.6) : 0.85; return { t, s: Math.round(t.q * f) };
         })
         .sort((a, b) => b.s - a.s)[0];
       out.push({
         k: "pizza",
-        txt: o.tops.length ? pzList(o.tops) + " pizza" : "Cheese pizza",
+        txt: pzDesc(o),
         s: it ? it.s : 0,
         ok: !!it && it.s >= 60,
         it: it && it.t,
@@ -5829,7 +5833,7 @@ var gx=performance.now(),Fn=0,_x=null,mm=0;function jx(i){requestAnimationFrame(
             : "Add toppings, then use the peel",
       );
     if (!p.bases.length) return gn("No dough bases. Toss some at the Dough station");
-    p.pz = { q: p.bases.shift(), sauce: 0, cheese: 0, tops: [], n: 0, doses: {} };
+    p.pz = { q: p.bases.shift(), sauce: 0, cheese: 0, tops: [], n: 0, doses: {}, sk: null, ck: null, stuff: pzStuffOn() ? p.selStuff || null : null };
     p.board.userData.nt = 0;
     p.board.userData.tops.clear();
     p.board.visible = !0;
@@ -5843,7 +5847,7 @@ var gx=performance.now(),Fn=0,_x=null,mm=0;function jx(i){requestAnimationFrame(
     if (!p.pz) return gn("Place a dough base on the board first");
     if (kind === "cheese" && p.pz.sauce < 70) return gn("Sauce first");
     if (p.pz[kind] >= 100) return gn(kind === "sauce" ? "Plenty of sauce" : "Plenty of cheese");
-    I.hold = "pz" + kind;
+    { const z = p.pz; if (kind === "sauce" && (!z.sk || z.sauce <= 0)) z.sk = p.selS || "classic"; if (kind === "cheese" && (!z.ck || z.cheese <= 0)) z.ck = p.selC || "mozz"; } I.hold = "pz" + kind;
     {
       const sp = _n.prep.spot;
       let dy = _n.prep.r - ft.yaw;
@@ -5860,7 +5864,7 @@ var gx=performance.now(),Fn=0,_x=null,mm=0;function jx(i){requestAnimationFrame(
     if (p.pz.cheese < 70) return gn("Sauce and cheese first");
     if ((p.pz.doses[k] || 0) >= 1) return gn("Already topped with " + PZ_TOPS[k].n.toLowerCase());
     p.pz.doses[k] = 1;
-    const cnt = k === "pepperoni" || k === "olive" || k === "pepper" ? 9 : k === "onion" ? 8 : 7,
+    const cnt = { d: 9, r: 9, k: 8, c: 7, o: 6, s: 6, l: 8, p: 8, g: 8, e: 8, b: 6, h: 6, a: 6, t: 7, q: 7, v: 7, m: 7 }[PZ_TOPS[k].s] || 7,
       z = p.pz;
     for (let i = 0; i < cnt; i++) {
       const n = z.n++,
@@ -5899,7 +5903,7 @@ var gx=performance.now(),Fn=0,_x=null,mm=0;function jx(i){requestAnimationFrame(
       tops: z.tops.map((t) => t.k).filter((k, i, a) => a.indexOf(k) === i),
       dq: z.q,
       pq: Math.round((ss + cs) / 2),
-      vis: { sauce: z.sauce, cheese: z.cheese, tops: z.tops, show: z.tops.length },
+      vis: { sauce: z.sauce, cheese: z.cheese, tops: z.tops, show: z.tops.length, sk: z.sk, ck: z.ck, stuff: z.stuff },
     });
     p.pz = null;
     p.board.visible = !1;
@@ -6026,12 +6030,12 @@ var gx=performance.now(),Fn=0,_x=null,mm=0;function jx(i){requestAnimationFrame(
     pzDr.id = "pzdrawer";
     pzDr.innerHTML = `<div class="row head" style="justify-content:space-between"><b>Prep menu</b><span class="qhint"><kbd>Q</kbd> to close</span></div>
 <div class="hint" id="pzdh"></div>
-<button id="pzdb">Place dough base</button>
+<button id="pzdb">Place dough base</button> <div class="row" style="gap:4px;flex-wrap:wrap"><label class="pzsel">Sauce <select id="pzdss"></select></label><label class="pzsel">Cheese <select id="pzdcs"></select></label><label class="pzsel" id="pzdstl" style="display:none">Crust <select id="pzdst"></select></label></div>
 <div class="row"><button class="small" id="pzds">Hold: Sauce</button><button class="small" id="pzdc">Hold: Cheese</button></div>
 <div class="hint" style="min-height:0">Hold a button and move the mouse to spread</div>
 <div class="meter"><i id="pzdsm"></i></div><div class="meter"><i id="pzdcm"></i></div>
 <b style="font-size:12px">Toppings</b>
-<div class="pal" id="pzdt" style="grid-template-columns:repeat(2,1fr);flex:none;overflow:visible"></div>
+<div class="pal" id="pzdt" style="grid-template-columns:repeat(2,1fr);flex:none;max-height:30vh;overflow-y:auto"></div>
 <button id="pzdp" class="serve">Slide onto the peel</button>`;
     hud.appendChild(pzDr);
     const op = document.createElement("button");
@@ -6064,18 +6068,7 @@ var gx=performance.now(),Fn=0,_x=null,mm=0;function jx(i){requestAnimationFrame(
         pzHold(kind);
       });
     });
-    const tb = Ce("#pzdt");
-    PZ_KEYS.forEach((k) => {
-      const b = document.createElement("button");
-      b.className = "small";
-      b.dataset.k = k;
-      b.innerHTML = `<span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:${PZ_TOPS[k].c};margin-right:5px;box-shadow:0 0 0 1px #0006"></span>${PZ_TOPS[k].n}`;
-      b.onclick = () => {
-        tf();
-        pzTop(k);
-      };
-      tb.appendChild(b);
-    });
+    pzDrawerRefresh(); ["pzdss", "pzdcs", "pzdst"].forEach((id) => (Ce("#" + id).onchange = (e) => { const p = PZ, v = e.target.value || null, z = p && p.pz; if (!p) return; if (id === "pzdss") p.selS = v; else if (id === "pzdcs") p.selC = v; else { p.selStuff = v; if (z && z.sauce <= 0) { z.stuff = v; pzSync(p.board, z, 0); } } Fe.click(); }));
     /* shaking with a free cursor counts too */
     document.addEventListener("pointermove", (e) => {
       const dx = e.clientX - pzLX,
@@ -6083,6 +6076,18 @@ var gx=performance.now(),Fn=0,_x=null,mm=0;function jx(i){requestAnimationFrame(
       pzLX = e.clientX;
       pzLY = e.clientY;
       if (PZ && !Yn() && String(I.hold).startsWith("pz")) pzSh += Math.hypot(dx, dy);
+    });
+  }
+  function pzDrawerRefresh() {
+    if (!pzDr) return;
+    const p = PZ, fill = (id, o, first) => { const e = Ce("#" + id), cur = id === "pzdss" ? p && p.selS : id === "pzdcs" ? p && p.selC : p && p.selStuff; e.innerHTML = (first ? `<option value="">Plain crust</option>` : "") + pzUn(o).map((k) => `<option value="${k}">${o[k].n}</option>`).join(""); e.value = cur && o[cur] && o[cur].d <= pzDay() ? cur : first ? "" : e.options[0].value; if (p) { if (id === "pzdss") p.selS = e.value; else if (id === "pzdcs") p.selC = e.value; else p.selStuff = e.value || null; } };
+    fill("pzdss", PZ_SAU); fill("pzdcs", PZ_CHE); fill("pzdst", PZ_CHE, !0);
+    Ce("#pzdstl").style.display = pzStuffOn() ? "" : "none";
+    const tb = Ce("#pzdt"); tb.innerHTML = "";
+    pzUn(PZ_TOPS).forEach((k) => {
+      const b = document.createElement("button"); b.className = "small"; b.dataset.k = k;
+      b.innerHTML = `<span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:${PZ_TOPS[k].c};margin-right:5px;box-shadow:0 0 0 1px #0006"></span>${PZ_TOPS[k].n}`;
+      b.onclick = () => { tf(); pzTop(k); }; tb.appendChild(b);
     });
   }
   function pzDrawerUI() {
@@ -6119,7 +6124,7 @@ var gx=performance.now(),Fn=0,_x=null,mm=0;function jx(i){requestAnimationFrame(
         b.classList.toggle("on", on);
         b.disabled = !z || z.cheese < 70 || on;
       });
-    Ce("#pzdp").disabled = !z || z.sauce < 70 || z.cheese < 70;
+    Ce("#pzdp").disabled = !z || z.sauce < 70 || z.cheese < 70; Ce("#pzdss").disabled = !!(z && z.sauce > 0); Ce("#pzdcs").disabled = !!(z && z.cheese > 0); Ce("#pzdst").disabled = !!(z && z.sauce > 0);
   }
   function pzMakeUI() {
     const st = document.createElement("style");
@@ -6133,7 +6138,7 @@ body.pz #drawer,body.pz #openDrawerHost,body.pz #pzbar{display:none!important}
 #pzmini .mt{height:10px;background:#fff3;border-radius:5px;margin-top:5px;position:relative;overflow:hidden}#pzmini .mt i{position:absolute;left:0;top:0;bottom:0;background:#f0a500}#pzmini .mt s{position:absolute;top:0;bottom:0;background:#2e9e44aa}
 #pztray{background:#fff6dff2;border-radius:12px;padding:5px 9px;display:flex;gap:6px;align-items:center;flex-wrap:wrap;justify-content:center;max-width:100%;font-size:12px}
 #pznav{display:flex;gap:5px;max-width:100%;overflow-x:auto;padding-bottom:4px}#pznav button.on{outline:3px solid #fff;background:#ffe9a8}#pznav small{display:block;font-size:10px;opacity:.8}
-body:not(.pz) #pzbar,body:not(.pz) #pztk,body:not(.pz) #pzmini,body:not(.pz) #pztray,body:not(.pz) #pznav{display:none}`;
+body:not(.pz) #pzbar,body:not(.pz) #pztk,body:not(.pz) #pzmini,body:not(.pz) #pztray,body:not(.pz) #pznav{display:none} #pzdrawer .pzsel{font-size:11px;display:flex;flex-direction:column;gap:2px;flex:1;min-width:0}#pzdrawer select{width:100%;font:12px Nunito,system-ui;padding:3px;border-radius:6px;border:2px solid #0003;background:#fff}`;
     document.head.appendChild(st);
     const hud = Ce("#hud"),
       bot = Ce("#bottom"),
