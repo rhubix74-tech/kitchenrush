@@ -4550,7 +4550,7 @@ var PK={oil:{n:"Hotter oil",d:"Fryer cooks 20% faster",max:3,c:l=>36+l*26},shoes
 var DC={lights:{n:"Patio lights",d:"Warm bulbs over the diners",c:28},palms:{n:"Potted palms",d:"Two palms by the wall",c:34},flowers:{n:"Table flowers",d:"A vase on every table",c:22},menu:{n:"Menu boards",d:"Framed specials on the wall",c:30},jukebox:{n:"Jukebox",d:"Glowing in the corner",c:48},chandelier:{n:"Chandelier",d:"Gold light over the guests",c:56}};
 var SB=!1,WU=()=>SB||I.day>=4,KU=()=>SB||I.day>=7,MK=()=>SB||I.day>=13,CF=()=>SB||I.day>=16,rent=d=>SB?0:10+(d-1)*4,decoN=()=>Object.keys(SHP.deco).length,earnMul=()=>1+.15*(SHP.perk.tips||0)+.015*decoN(),fryMul=()=>1+.2*(SHP.perk.oil||0),runMul=()=>1+.1*(SHP.perk.shoes||0),waitMul=()=>1+.2*(SHP.perk.patience||0);
 function shReset(){for(let k in PK)SHP.perk[k]=0;SHP.deco={}}
-var DAYLEN=180,fl=m=>{let f=document.getElementById("flash");if(!f)return;if(m==="warn"||m==="bad"){f.style.boxShadow=`inset 0 0 90px 12px ${m==="warn"?"#c8102e66":"#c8102e88"}`;setTimeout(()=>f.style.boxShadow="inset 0 0 90px 12px #c8102e00",m==="warn"?260:200)}else if(m==="ok"){f.style.boxShadow="inset 0 0 70px 6px #2e9e4455";setTimeout(()=>f.style.boxShadow="inset 0 0 90px 12px #c8102e00",220)}else{f.style.boxShadow="inset 0 0 140px 40px #000a";setTimeout(()=>f.style.boxShadow="inset 0 0 90px 12px #c8102e00",900)}},Px=()=>({clock:DAYLEN,day:1,money:0,queue:[],wait:[],sel:null,next:1,n:0,grill:[null,null,null,null],warm:[],warmS:[],alt:[],wm:!1,toy:null,lemon:!1,build:[],fry:[null,null],tray:[],salt:!0,cat:"Cheese",soda:"K.K Cola",ice:!1,pour:0,mix:{},sp:0,sk:"Blue Razz",frz:{},soft:0,blend:0,top:"Cookie crumble",cp:0,ck:"Regular",cadd:{},hb:[null,null],hold:null,log:[],live:!1}),Nr=[];function Ix(i){i.kid&&Xt.remove(i.kid.g),Xt.remove(i.m.g),i.bubble&&Xt.remove(i.bubble);let t=Nr.indexOf(i);t>=0&&Nr.splice(t,1)}function Lx(i,t,e){let n=[...(Array.isArray(e)?e:[])].filter(s=>Array.isArray(s)&&ox[s[0]]);for(let s of[...j_].sort(()=>Math.random()-.5))n.length<6&&!n.includes(s)&&n.push(s);if([...Nr].forEach(Ix),om({...Px(),day:i,money:t,queue:n,live:!0}),Dx(),Ce("#hud").hidden=!1,nf.position.set(Dm[0],Ot+.1,.22),Im(),Sx(),yi(),of("counter",0,-.3),tn(),i>1){let s=Object.keys(gi).flatMap(r=>Lr(r).filter(a=>!Lr(r,i-1).includes(a)));i===4&&!SB&&s.unshift("tortilla","strips"),i===7&&!SB&&s.unshift("kidsbox"),i===13&&!SB&&s.unshift("mk2"),i===16&&!SB&&s.unshift("maccafe"),s.length&&$d(`<div class="pal">${s.map(r=>`<div class="ing"><img alt="" src="${Xx(r)}">${qi[r].n||r}</div>`).join("")}</div>`,"New today",()=>{I.live=!0})}}function eT(){om(Px()),Sx(),Ce("#hud").hidden=!0;let i=Ce("#modal");i.style.display="flex",i.className="title",i.innerHTML=`<div class="paper"><h1>MacDonnell\u2019s <span style="display:inline-block;vertical-align:middle;font:700 15px system-ui,sans-serif;background:#ffc72c;color:#8e0d1f;padding:4px 10px;border-radius:99px">V1.2</span></h1><div class="row" style="margin-top:14px;flex-wrap:wrap"><button id="go">Start</button><button id="sand" style="background:#2e7d32">Sandbox</button><button id="gopz" style="background:#b3201a;color:#ffe9a8">Pizza Hat<small style="display:block;font-size:10px;font-weight:400">Playable demo</small></button><button disabled>Taco Ringer<small style="display:block;font-size:10px;font-weight:400">Coming soon</small></button></div><p class="how">Two new restaurants and more MacDonnell\u2019s enhancements on the way</p><p class="how">${kr?"WASD \u00b7 Shift run \u00b7 1\u20136 dash \u00b7 Q build \u00b7 R wraps \u00b7 T kids \u00b7 Y slushies \u00b7 U cafe \u00b7 Tab cursor":"Drag to look \u00b7 tap to use"}</p></div>`;let go_=b=>{SB=b,tf(),Fe.ding(),shReset(),shApply(),I.log=[],Lx(1,0,[]),Fr()};Ce("#go").onclick=()=>go_(!1),Ce("#sand").onclick=()=>go_(!0),Ce("#gopz").onclick=()=>{tf(),Fe.ding(),pzStart()}}function $d(i,t,e){I.live=!1,I.hold=null,Zd=null,["sizzle","bubble","pour","blend"].forEach(s=>_m[s]&&Yc(s,0)),th();let n=Ce("#modal");n.className="",n.style.display="flex",n.innerHTML=`<div class="paper">${i}<div class="row"><button>${t}</button></div></div>`,n.querySelector("button").onclick=()=>{Dx(),e(),Ce("#modal").style.display==="none"&&Fr()}}function Dx(){Ce("#modal").style.display="none"}var ei=(i,t,e,n)=>i+(t-i)*(1-Math.exp(-e*n)),qd=[];function Nm(i,t){qd.push({t:0,dur:i,fn:t}),t(0)}function nT(i){for(let t=qd.length-1;t>=0;t--){let e=qd[t];e.t=Math.min(1,e.t+i/e.dur),e.fn(e.t),e.t>=1&&qd.splice(t,1)}}var iT=i=>i<1/2.75?7.5625*i*i:i<2/2.75?7.5625*(i-=1.5/2.75)*i+.75:i<2.5/2.75?7.5625*(i-=2.25/2.75)*i+.9375:7.5625*(i-=2.625/2.75)*i+.984375;function rf(i,t=.3,e=.45){let n=i.userData.base||(i.userData.base=i.scale.clone());Nm(e,s=>{let r=Math.sin(s*Ee*3)*(1-s)*t;i.scale.set(n.x*(1+r),n.y*(1-r),n.z*(1+r))})}function fm(i,t=.3,e=.4){let n=i.position.y;Nm(e,s=>i.position.y=n+t*(1-iT(s))),rf(i,.18,e+.15)}function Nx(i){let t=i.scale.clone();Nm(.4,e=>{let n=1+2.7*Math.pow(e-1,3)+1.7*Math.pow(e-1,2);i.scale.copy(t).multiplyScalar(Math.max(.01,n))})}function Ux(i,t,e,n=12){let s=(r,a,o)=>r[a]=ei(r[a],o||0,n,e);i.legs.forEach((r,a)=>{s(r.hip.rotation,"x",t.hip?.[a]),s(r.knee.rotation,"x",t.knee?.[a])}),i.arms.forEach((r,a)=>{s(r.rotation,"x",t.arm?.[a]),s(r.rotation,"z",t.out?.[a]??(a?.06:-.06)),s(i.elbows[a].rotation,"x",t.elbow?.[a]??-.14),s(i.elbows[a].rotation,"z",t.cross?.[a])}),s(i.body.position,"y",t.y),s(i.body.rotation,"x",t.lean),s(i.body.rotation,"y",t.twist),s(i.body.rotation,"z",t.roll),s(i.head.rotation,"x",t.nod),s(i.head.rotation,"y",t.look),s(i.head.rotation,"z",t.tilt)}function Fx(i,t,e){let n=(t+e*1.7)%3.4<.13?.1:1;i.eyes.forEach(s=>s.scale.y=n)}var Sm=()=>({y:-.28,hip:[-1.5,-1.5],knee:[1.5,1.5],arm:[-.55,-.55],elbow:[-.9,-.9]});function sT(i,t){let e=Math.sin(i),n=Math.cos(i),s=Math.min(1,t);return{hip:[e*.6*s,-e*.6*s],knee:[Math.max(0,-n)*1.05*s,Math.max(0,n)*1.05*s],arm:[-e*.55*s,e*.55*s],elbow:[-.25-Math.max(0,e)*.5*s,-.25-Math.max(0,-e)*.5*s],y:(Math.abs(n)-.5)*.065*s,lean:.07*s,twist:e*.11*s,roll:n*.035*s,look:-e*.09*s,nod:-.03*s}}function rT(i,t){let e=i.id*2.3,n=i.left<i.max*.3,s=Math.sin(t*.55+e),r=Math.sin(t*1.9+e),a=Math.atan2(ft.x-i.m.g.position.x,ft.z-i.m.g.position.z)-i.m.g.rotation.y,o=Math.max(-.8,Math.min(.8,Math.atan2(Math.sin(a),Math.cos(a)))),l={y:r*.006,roll:s*.035,twist:s*.06,hip:[0,0],knee:[Math.max(0,s)*.14,Math.max(0,-s)*.14],arm:[r*.035,-r*.035],elbow:[-.18,-.18],look:o+Math.sin(t*.37+e)*.22,nod:r*.025,tilt:-s*.05},c=(t+e*3)%11;return n?(l.arm=[-.55,-.55],l.elbow=[-1.55,-1.7],l.cross=[.75,-.75],l.hip=[0,-Math.max(0,Math.sin(t*9))*.12],l.tilt=Math.sin(t*6)*.07,l.lean=-.05):c<2?(l.arm=[r*.035,-.45],l.elbow=[-.18,-1.75],l.nod=.3,l.look=.25):c>7&&c<8.6&&(l.arm=[-.15,r*.03],l.elbow=[-2.2,-.18],l.tilt=.14,l.look=o+Math.sin(t*3)*.12),l}var Um=An(-6.6,0,-11.4),Ox=[-1.45,.05,1.55];function aT(){let i=I.queue.shift(),t=Math.round(i[4]*18*waitMul()),e=I.wait.map(h=>h.slot),n=[1,0,2].find(h=>!e.includes(h)),s=Ox[n],r=cm(ox[i[0]]);r.g.position.copy(Um),Xt.add(r.g);let a={id:I.n,p:i,o:tx(I.n),kid:null,max:t,left:t,slot:n,m:r,ready:!1,path:[An(-6.6,0,-10),An(-5.6,0,-2.8),An(s,0,-2.2),An(s,0,-.78)],state:"in",phase:0,speed:0,cheer:0},o=me(Xt),l=ln(i[0],.62,.19,"#fff6df","#2b1408",o,0,.12,0),c=Cm(o,0,-.02,0,.56,0,0);c.g.rotation.x=0,a.bubble=o,a.meter=c,a.hit=Bn(r.g,.75,1.9,.6,0,.95,0,{customer:a,label:()=>a.ready?i[0]:"",click:()=>{a.ready&&(I.sel=a,tn())}});if(a.o.some(x=>x.t==="kids")){let k=cm(ox[lo(j_.filter(x=>x[0]!==i[0]))[0]]);k.g.scale.setScalar(.6),k.head.scale.multiplyScalar(1.3),k.g.position.copy(Um),Xt.add(k.g),a.kid=k}I.n++,I.wait.push(a),Nr.push(a),Fe.door()}function mdKid(e,i,t){let k=e.kid,p=e.m.g,sit=e.state==="eat",a=p.rotation.y,x=p.position.x+Math.cos(a)*(sit?.95:.55),z=p.position.z-Math.sin(a)*(sit?.95:.55),dx=x-k.g.position.x,dz=z-k.g.position.z,h=Math.hypot(dx,dz);k.g.position.x=ei(k.g.position.x,x,7,i),k.g.position.z=ei(k.g.position.z,z,7,i);let d=a-k.g.rotation.y;k.g.rotation.y+=Math.atan2(Math.sin(d),Math.cos(d))*(1-Math.exp(-7*i));let w=Math.sin(t*10),m=Math.min(1,h*4);Ux(k,e.cheer>0&&e.happy?{y:Math.abs(Math.sin(t*9))*.18,out:[-2.5,2.5],elbow:[-.3,-.3]}:{hip:[w*.6*m,-w*.6*m],knee:[0,0],arm:[-w*.6*m,w*.6*m],y:Math.sin(t*2.5)*.01,look:Math.sin(t*.8)*.4},i),Fx(k,t,e.id+5)}function oT(i,t){i.hit.userData.act=null,Ji.splice(Ji.indexOf(i.hit),1),i.m.g.remove(i.hit),Xt.remove(i.bubble),i.bubble=null;let e=i.m.g.position.x;if(i.cheer=t?1.1:.8,i.happy=t,i.speed=0,t){let n=Nr.filter(r=>r.table!=null).map(r=>r.table),s=[0,1,4].filter(r=>!n.includes(r));if(s.length){i.table=s[0];let[r,a]=Yd[i.table];i.path=[An(e,0,-2.4),An(r+(r>5?-1.6:0),0,a+1.6),An(r,0,a+.82)],i.state="toSeat";return}}i.path=[An(e,0,-2.4),An(-5.6,0,-2.8),An(-6.6,0,-10),Um.clone()],i.state="out"}function Bx(i,t){for(let e of[...Nr]){let n=e.m,s=n.g,r={},a=(o,l=9)=>{let c=o-s.rotation.y;s.rotation.y+=Math.atan2(Math.sin(c),Math.cos(c))*(1-Math.exp(-l*i))};if(e.cheer>0){e.cheer-=i;let o=Math.max(0,e.cheer);a(0),r=e.happy?{y:Math.abs(Math.sin(o*9))*.14,out:[-2.5,2.5],elbow:[-.35,-.35],nod:-.18,knee:[.2,.2],hip:[-.1,-.1]}:{y:-.03,lean:.16,nod:.42,look:Math.sin(o*14)*.35,arm:[.1,.1]}}else if(e.path.length){let o=e.path[0],l=o.x-s.position.x,c=o.z-s.position.z,h=Math.hypot(l,c),d=e.path.length===1;e.speed=ei(e.speed,d?Math.min(2.8,.45+h*2.6):2.8,6,i);let u=e.speed*i;d&&h<=Math.max(u,.02)?(s.position.x=o.x,s.position.z=o.z,e.path.shift(),e.speed=0):h>0&&(a(Math.atan2(l,c)),s.position.x+=l/h*u,s.position.z+=c/h*u,!d&&h<.45&&e.path.shift()),e.phase+=u*3.6,r=sT(e.phase,e.speed/2.2)}else if(e.state==="in"||e.state==="wait")e.state==="in"&&(e.state="wait",e.ready=!0,I.sel||(I.sel=e),Fe.ding(),tn()),a(0,6),r=rT(e,t);else if(e.state==="toSeat"){e.state="eat",e.eat=16;let[o,l]=Yd[e.table];e.food=Wc(["bun_bot","patty","American cheese","bun_top"]),e.food.position.set(o,.81,l+.3),Xt.add(e.food),Nx(e.food),r=Sm()}else if(e.state==="eat"){e.eat-=i,a(Ee,7),r=Sm();let o=Math.max(0,Math.sin(t*2.4+e.id));if(r.arm[1]=-.7-o*.55,r.elbow[1]=-1-o*1.1,r.nod=o*.22+Math.sin(t*11)*.03*(1-o),r.lean=o*.06,r.look=Math.sin(t*.5+e.id)*.3*(1-o),e.eat<=0){Xt.remove(e.food);let[l,c]=Yd[e.table];e.table=null,e.path=[An(l+(l>5?-1.6:0),0,c+1.6),An(-5.6,0,-2.8),An(-6.6,0,-10),Um.clone()],e.state="out"}}else if(e.state==="out"){Ix(e);continue}Ux(n,r,i),Fx(n,t,e.id),e.kid&&mdKid(e,i,t),e.bubble&&(e.bubble.position.set(s.position.x,ei(e.bubble.position.y||2.08,2.08+Math.sin(t*2+e.id)*.025,8,i),s.position.z),e.bubble.lookAt(Re.position.x,2.08,Re.position.z),e.meter.set(e.left/e.max,e.left<e.max*.3),e.bubble.scale.setScalar(ei(e.bubble.scale.x,I.sel===e?1.25:1,12,i))),e.state==="wait"&&n.mad(e.left<e.max*.3)}}var mdTut={counter:["Counter",["Walk-ins wait at the counter. Click a customer who is ready to take the order.","Tickets list each burger from the bottom up. Pick a ticket to work on it.","When everything is on the tray, come back and press Serve."]],
+var DAYLEN=180,fl=m=>{let f=document.getElementById("flash");if(!f)return;if(m==="warn"||m==="bad"){f.style.boxShadow=`inset 0 0 90px 12px ${m==="warn"?"#c8102e66":"#c8102e88"}`;setTimeout(()=>f.style.boxShadow="inset 0 0 90px 12px #c8102e00",m==="warn"?260:200)}else if(m==="ok"){f.style.boxShadow="inset 0 0 70px 6px #2e9e4455";setTimeout(()=>f.style.boxShadow="inset 0 0 90px 12px #c8102e00",220)}else{f.style.boxShadow="inset 0 0 140px 40px #000a";setTimeout(()=>f.style.boxShadow="inset 0 0 90px 12px #c8102e00",900)}},Px=()=>({clock:DAYLEN,day:1,money:0,queue:[],wait:[],sel:null,next:1,n:0,grill:[null,null,null,null],warm:[],warmS:[],alt:[],wm:!1,toy:null,lemon:!1,build:[],fry:[null,null],tray:[],salt:!0,cat:"Cheese",soda:"K.K Cola",ice:!1,pour:0,mix:{},sp:0,sk:"Blue Razz",frz:{},soft:0,blend:0,top:"Cookie crumble",cp:0,ck:"Regular",cadd:{},hb:[null,null],hold:null,log:[],live:!1}),Nr=[];function Ix(i){i.kid&&Xt.remove(i.kid.g),Xt.remove(i.m.g),i.bubble&&Xt.remove(i.bubble);let t=Nr.indexOf(i);t>=0&&Nr.splice(t,1)}function Lx(i,t,e){let n=[...(Array.isArray(e)?e:[])].filter(s=>Array.isArray(s)&&ox[s[0]]);for(let s of[...j_].sort(()=>Math.random()-.5))n.length<6&&!n.includes(s)&&n.push(s);if([...Nr].forEach(Ix),om({...Px(),day:i,money:t,queue:n,live:!0}),Dx(),Ce("#hud").hidden=!1,nf.position.set(Dm[0],Ot+.1,.22),Im(),Sx(),yi(),of("counter",0,-.3),tn(),i>1){let s=Object.keys(gi).flatMap(r=>Lr(r).filter(a=>!Lr(r,i-1).includes(a)));i===4&&!SB&&s.unshift("tortilla","strips"),i===7&&!SB&&s.unshift("kidsbox"),i===13&&!SB&&s.unshift("mk2"),i===16&&!SB&&s.unshift("maccafe"),s.length&&$d(`<div class="pal">${s.map(r=>`<div class="ing"><img alt="" src="${Xx(r)}">${qi[r].n||r}</div>`).join("")}</div>`,"New today",()=>{I.live=!0})}}function eT(){om(Px()),Sx(),Ce("#hud").hidden=!0;let i=Ce("#modal");i.style.display="flex",i.className="title",i.innerHTML=`<div class="paper"><h1>MacDonnell\u2019s <span style="display:inline-block;vertical-align:middle;font:700 15px system-ui,sans-serif;background:#ffc72c;color:#8e0d1f;padding:4px 10px;border-radius:99px">V1.2</span></h1><div class="row" style="margin-top:14px;flex-wrap:wrap"><button id="go">Start</button><button id="sand" style="background:#2e7d32">Sandbox</button><button id="gopz" style="background:#b3201a;color:#ffe9a8">Pizza Hat<small style="display:block;font-size:10px;font-weight:400">Playable demo</small></button><button id="gopzsb" style="background:#2e7d32;color:#fff">Pizza Sandbox<small style="display:block;font-size:10px;font-weight:400">All orders, no rent</small></button><button disabled>Taco Ringer<small style="display:block;font-size:10px;font-weight:400">Coming soon</small></button></div><p class="how">Two new restaurants and more MacDonnell\u2019s enhancements on the way</p><p class="how">${kr?"WASD \u00b7 Shift run \u00b7 1\u20136 dash \u00b7 Q build \u00b7 R wraps \u00b7 T kids \u00b7 Y slushies \u00b7 U cafe \u00b7 Tab cursor":"Drag to look \u00b7 tap to use"}</p></div>`;let go_=b=>{SB=b,tf(),Fe.ding(),shReset(),shApply(),I.log=[],Lx(1,0,[]),Fr()};Ce("#go").onclick=()=>go_(!1),Ce("#sand").onclick=()=>go_(!0),Ce("#gopz").onclick=()=>{SB=!1,tf(),Fe.ding(),shReset(),pzStart()},Ce("#gopzsb").onclick=()=>{SB=!0,tf(),Fe.ding(),shReset(),pzStart()}}function $d(i,t,e){I.live=!1,I.hold=null,Zd=null,["sizzle","bubble","pour","blend"].forEach(s=>_m[s]&&Yc(s,0)),th();let n=Ce("#modal");n.className="",n.style.display="flex",n.innerHTML=`<div class="paper">${i}<div class="row"><button>${t}</button></div></div>`,n.querySelector("button").onclick=()=>{Dx(),e(),Ce("#modal").style.display==="none"&&Fr()}}function Dx(){Ce("#modal").style.display="none"}var ei=(i,t,e,n)=>i+(t-i)*(1-Math.exp(-e*n)),qd=[];function Nm(i,t){qd.push({t:0,dur:i,fn:t}),t(0)}function nT(i){for(let t=qd.length-1;t>=0;t--){let e=qd[t];e.t=Math.min(1,e.t+i/e.dur),e.fn(e.t),e.t>=1&&qd.splice(t,1)}}var iT=i=>i<1/2.75?7.5625*i*i:i<2/2.75?7.5625*(i-=1.5/2.75)*i+.75:i<2.5/2.75?7.5625*(i-=2.25/2.75)*i+.9375:7.5625*(i-=2.625/2.75)*i+.984375;function rf(i,t=.3,e=.45){let n=i.userData.base||(i.userData.base=i.scale.clone());Nm(e,s=>{let r=Math.sin(s*Ee*3)*(1-s)*t;i.scale.set(n.x*(1+r),n.y*(1-r),n.z*(1+r))})}function fm(i,t=.3,e=.4){let n=i.position.y;Nm(e,s=>i.position.y=n+t*(1-iT(s))),rf(i,.18,e+.15)}function Nx(i){let t=i.scale.clone();Nm(.4,e=>{let n=1+2.7*Math.pow(e-1,3)+1.7*Math.pow(e-1,2);i.scale.copy(t).multiplyScalar(Math.max(.01,n))})}function Ux(i,t,e,n=12){let s=(r,a,o)=>r[a]=ei(r[a],o||0,n,e);i.legs.forEach((r,a)=>{s(r.hip.rotation,"x",t.hip?.[a]),s(r.knee.rotation,"x",t.knee?.[a])}),i.arms.forEach((r,a)=>{s(r.rotation,"x",t.arm?.[a]),s(r.rotation,"z",t.out?.[a]??(a?.06:-.06)),s(i.elbows[a].rotation,"x",t.elbow?.[a]??-.14),s(i.elbows[a].rotation,"z",t.cross?.[a])}),s(i.body.position,"y",t.y),s(i.body.rotation,"x",t.lean),s(i.body.rotation,"y",t.twist),s(i.body.rotation,"z",t.roll),s(i.head.rotation,"x",t.nod),s(i.head.rotation,"y",t.look),s(i.head.rotation,"z",t.tilt)}function Fx(i,t,e){let n=(t+e*1.7)%3.4<.13?.1:1;i.eyes.forEach(s=>s.scale.y=n)}var Sm=()=>({y:-.28,hip:[-1.5,-1.5],knee:[1.5,1.5],arm:[-.55,-.55],elbow:[-.9,-.9]});function sT(i,t){let e=Math.sin(i),n=Math.cos(i),s=Math.min(1,t);return{hip:[e*.6*s,-e*.6*s],knee:[Math.max(0,-n)*1.05*s,Math.max(0,n)*1.05*s],arm:[-e*.55*s,e*.55*s],elbow:[-.25-Math.max(0,e)*.5*s,-.25-Math.max(0,-e)*.5*s],y:(Math.abs(n)-.5)*.065*s,lean:.07*s,twist:e*.11*s,roll:n*.035*s,look:-e*.09*s,nod:-.03*s}}function rT(i,t){let e=i.id*2.3,n=i.left<i.max*.3,s=Math.sin(t*.55+e),r=Math.sin(t*1.9+e),a=Math.atan2(ft.x-i.m.g.position.x,ft.z-i.m.g.position.z)-i.m.g.rotation.y,o=Math.max(-.8,Math.min(.8,Math.atan2(Math.sin(a),Math.cos(a)))),l={y:r*.006,roll:s*.035,twist:s*.06,hip:[0,0],knee:[Math.max(0,s)*.14,Math.max(0,-s)*.14],arm:[r*.035,-r*.035],elbow:[-.18,-.18],look:o+Math.sin(t*.37+e)*.22,nod:r*.025,tilt:-s*.05},c=(t+e*3)%11;return n?(l.arm=[-.55,-.55],l.elbow=[-1.55,-1.7],l.cross=[.75,-.75],l.hip=[0,-Math.max(0,Math.sin(t*9))*.12],l.tilt=Math.sin(t*6)*.07,l.lean=-.05):c<2?(l.arm=[r*.035,-.45],l.elbow=[-.18,-1.75],l.nod=.3,l.look=.25):c>7&&c<8.6&&(l.arm=[-.15,r*.03],l.elbow=[-2.2,-.18],l.tilt=.14,l.look=o+Math.sin(t*3)*.12),l}var Um=An(-6.6,0,-11.4),Ox=[-1.45,.05,1.55];function aT(){let i=I.queue.shift(),t=Math.round(i[4]*18*waitMul()),e=I.wait.map(h=>h.slot),n=[1,0,2].find(h=>!e.includes(h)),s=Ox[n],r=cm(ox[i[0]]);r.g.position.copy(Um),Xt.add(r.g);let a={id:I.n,p:i,o:tx(I.n),kid:null,max:t,left:t,slot:n,m:r,ready:!1,path:[An(-6.6,0,-10),An(-5.6,0,-2.8),An(s,0,-2.2),An(s,0,-.78)],state:"in",phase:0,speed:0,cheer:0},o=me(Xt),l=ln(i[0],.62,.19,"#fff6df","#2b1408",o,0,.12,0),c=Cm(o,0,-.02,0,.56,0,0);c.g.rotation.x=0,a.bubble=o,a.meter=c,a.hit=Bn(r.g,.75,1.9,.6,0,.95,0,{customer:a,label:()=>a.ready?i[0]:"",click:()=>{a.ready&&(I.sel=a,tn())}});if(a.o.some(x=>x.t==="kids")){let k=cm(ox[lo(j_.filter(x=>x[0]!==i[0]))[0]]);k.g.scale.setScalar(.6),k.head.scale.multiplyScalar(1.3),k.g.position.copy(Um),Xt.add(k.g),a.kid=k}I.n++,I.wait.push(a),Nr.push(a),Fe.door()}function mdKid(e,i,t){let k=e.kid,p=e.m.g,sit=e.state==="eat",a=p.rotation.y,x=p.position.x+Math.cos(a)*(sit?.95:.55),z=p.position.z-Math.sin(a)*(sit?.95:.55),dx=x-k.g.position.x,dz=z-k.g.position.z,h=Math.hypot(dx,dz);k.g.position.x=ei(k.g.position.x,x,7,i),k.g.position.z=ei(k.g.position.z,z,7,i);let d=a-k.g.rotation.y;k.g.rotation.y+=Math.atan2(Math.sin(d),Math.cos(d))*(1-Math.exp(-7*i));let w=Math.sin(t*10),m=Math.min(1,h*4);Ux(k,e.cheer>0&&e.happy?{y:Math.abs(Math.sin(t*9))*.18,out:[-2.5,2.5],elbow:[-.3,-.3]}:{hip:[w*.6*m,-w*.6*m],knee:[0,0],arm:[-w*.6*m,w*.6*m],y:Math.sin(t*2.5)*.01,look:Math.sin(t*.8)*.4},i),Fx(k,t,e.id+5)}function oT(i,t){i.hit.userData.act=null,Ji.splice(Ji.indexOf(i.hit),1),i.m.g.remove(i.hit),Xt.remove(i.bubble),i.bubble=null;let e=i.m.g.position.x;if(i.cheer=t?1.1:.8,i.happy=t,i.speed=0,t){let n=Nr.filter(r=>r.table!=null).map(r=>r.table),s=[0,1,4].filter(r=>!n.includes(r));if(s.length){i.table=s[0];let[r,a]=Yd[i.table];i.path=[An(e,0,-2.4),An(r+(r>5?-1.6:0),0,a+1.6),An(r,0,a+.82)],i.state="toSeat";return}}i.path=[An(e,0,-2.4),An(-5.6,0,-2.8),An(-6.6,0,-10),Um.clone()],i.state="out"}function Bx(i,t){for(let e of[...Nr]){let n=e.m,s=n.g,r={},a=(o,l=9)=>{let c=o-s.rotation.y;s.rotation.y+=Math.atan2(Math.sin(c),Math.cos(c))*(1-Math.exp(-l*i))};if(e.cheer>0){e.cheer-=i;let o=Math.max(0,e.cheer);a(0),r=e.happy?{y:Math.abs(Math.sin(o*9))*.14,out:[-2.5,2.5],elbow:[-.35,-.35],nod:-.18,knee:[.2,.2],hip:[-.1,-.1]}:{y:-.03,lean:.16,nod:.42,look:Math.sin(o*14)*.35,arm:[.1,.1]}}else if(e.path.length){let o=e.path[0],l=o.x-s.position.x,c=o.z-s.position.z,h=Math.hypot(l,c),d=e.path.length===1;e.speed=ei(e.speed,d?Math.min(2.8,.45+h*2.6):2.8,6,i);let u=e.speed*i;d&&h<=Math.max(u,.02)?(s.position.x=o.x,s.position.z=o.z,e.path.shift(),e.speed=0):h>0&&(a(Math.atan2(l,c)),s.position.x+=l/h*u,s.position.z+=c/h*u,!d&&h<.45&&e.path.shift()),e.phase+=u*3.6,r=sT(e.phase,e.speed/2.2)}else if(e.state==="in"||e.state==="wait")e.state==="in"&&(e.state="wait",e.ready=!0,I.sel||(I.sel=e),Fe.ding(),tn()),a(0,6),r=rT(e,t);else if(e.state==="toSeat"){e.state="eat",e.eat=16;let[o,l]=Yd[e.table];e.food=Wc(["bun_bot","patty","American cheese","bun_top"]),e.food.position.set(o,.81,l+.3),Xt.add(e.food),Nx(e.food),r=Sm()}else if(e.state==="eat"){e.eat-=i,a(Ee,7),r=Sm();let o=Math.max(0,Math.sin(t*2.4+e.id));if(r.arm[1]=-.7-o*.55,r.elbow[1]=-1-o*1.1,r.nod=o*.22+Math.sin(t*11)*.03*(1-o),r.lean=o*.06,r.look=Math.sin(t*.5+e.id)*.3*(1-o),e.eat<=0){Xt.remove(e.food);let[l,c]=Yd[e.table];e.table=null,e.path=[An(l+(l>5?-1.6:0),0,c+1.6),An(-5.6,0,-2.8),An(-6.6,0,-10),Um.clone()],e.state="out"}}else if(e.state==="out"){Ix(e);continue}Ux(n,r,i),Fx(n,t,e.id),e.kid&&mdKid(e,i,t),e.bubble&&(e.bubble.position.set(s.position.x,ei(e.bubble.position.y||2.08,2.08+Math.sin(t*2+e.id)*.025,8,i),s.position.z),e.bubble.lookAt(Re.position.x,2.08,Re.position.z),e.meter.set(e.left/e.max,e.left<e.max*.3),e.bubble.scale.setScalar(ei(e.bubble.scale.x,I.sel===e?1.25:1,12,i))),e.state==="wait"&&n.mad(e.left<e.max*.3)}}var mdTut={counter:["Counter",["Walk-ins wait at the counter. Click a customer who is ready to take the order.","Tickets list each burger from the bottom up. Pick a ticket to work on it.","When everything is on the tray, come back and press Serve."]],
 grill:["Grill",["Click the grill to drop a patty.","Each side is best between 5 and 12 seconds. Click to flip, then click again to take it off.","Undercooked or burnt patties sharply reduce satisfaction and can cost you the order.","Finished patties wait in the warmer for the Build station."]],
 build:["Build",["Add ingredients in the exact order on the ticket, bottom bun first.","Choose a category, then click an ingredient. Patties come from your warmer.","Press Box to put the burger on the tray."]],
 fryer:["Fryer",["Click Fries or Nuggets to lower a basket.","Lift it between 9 and 18 seconds. Early or late food loses quality and can make customers reject the order.","If the ticket wants salt, press the salt button once the fries are on the tray."]],
@@ -5146,7 +5146,7 @@ var gx=performance.now(),Fn=0,_x=null,mm=0;function jx(i){requestAnimationFrame(
       se(0.17, 0.17, 0.01, Mt("#b3201a", { roughness: 0.3 }), 0, 0.15, 0, bw, 24);
       const lad = me(g);
       PZ.ladle = lad;
-      se(0.012, 0.012, 0.34, Le(), 0, 0.17, 0.0, lad, 8).rotation.z = 0.9;
+      se(0.012, 0.012, 0.34, Le(), -0.012, 0.105, 0.0, lad, 8).rotation.z = -0.8; /* handle starts at the scoop */
       Ge(0.05, Le(), -0.12, 0.0, 0, lad, 12).scale.y = 0.45;
       lad.position.set(0, 1.2, 0.08);
       lad.visible = !1;
@@ -5375,6 +5375,7 @@ var gx=performance.now(),Fn=0,_x=null,mm=0;function jx(i){requestAnimationFrame(
     document.body.classList.add("pz");
     PZ = {
       shift: 0,
+      sb: SB,
       clock: 0,
       money: 0,
       cust: [],
@@ -5409,6 +5410,58 @@ var gx=performance.now(),Fn=0,_x=null,mm=0;function jx(i){requestAnimationFrame(
     Xt.environmentIntensity = 0.35;
     pzNewShift();
   }
+  const PZ_PERKS = {
+    oil: ["Hotter oven", "Pizzas and breadsticks bake 20% faster"],
+    shoes: ["Running shoes", "You move 10% faster"],
+    tips: ["Loyalty card", "Tips +15%"],
+    patience: ["Soft seats", "People wait 20% longer"],
+  };
+  function pzShop() {
+    const p = PZ,
+      rr = SB ? 0 : 10 + p.shift * 4,
+      short = p.money < rr;
+    const perks = Object.keys(PZ_PERKS)
+      .map((k) => {
+        const lv = SHP.perk[k] || 0,
+          o = PK[k],
+          max = lv >= o.max;
+        return `<div class="buy" title="${PZ_PERKS[k][1]}"><div>${PZ_PERKS[k][0]}<small>${PZ_PERKS[k][1]}</small><s>${"\u25cf".repeat(lv)}${"\u25cb".repeat(o.max - lv)}</s></div><button class="small" data-b="${k}"${max || p.money < o.c(lv) ? " disabled" : ""}>${max ? "" : "$" + o.c(lv)}</button></div>`;
+      })
+      .join("");
+    $d(
+      `<h2>Day ${p.shift} closed</h2><p>Served: ${p.served} \u00b7 Happy: ${p.happy} \u00b7 Walked out: ${p.lost}<br>Earned today: $${p.earn.toFixed(2)}</p><p class="till">$${p.money.toFixed(2)}</p><h3>Kitchen</h3>${perks}<h3>Tomorrow</h3><div class="buy"><div>Rent</div><b${short ? ' class="s"' : ""}>${SB ? "None (sandbox)" : "$" + rr.toFixed(2)}</b></div>`,
+      "\u00a0",
+      () => {},
+    );
+    const m = Ce("#modal"),
+      go = m.querySelector(".row button");
+    go.textContent = short ? "Close for good" : "Next day";
+    if (short) go.style.background = "#555";
+    go.onclick = () => {
+      if (short) {
+        Fe.sad();
+        location.reload();
+        return;
+      }
+      p.money -= rr;
+      p.over = !1;
+      Dx();
+      I.live = !0;
+      pzNewShift();
+    };
+    m.querySelectorAll("[data-b]").forEach((b) => {
+      b.onclick = () => {
+        const k = b.dataset.b,
+          lv = SHP.perk[k] || 0,
+          c = PK[k].c(lv);
+        if (lv >= PK[k].max || p.money < c) return Fe.nope();
+        p.money -= c;
+        SHP.perk[k] = lv + 1;
+        Fe.cash();
+        pzShop();
+      };
+    });
+  }
   function pzNewShift() {
     const p = PZ;
     p.shift++;
@@ -5425,7 +5478,7 @@ var gx=performance.now(),Fn=0,_x=null,mm=0;function jx(i){requestAnimationFrame(
     Dx();
     of("counter", 0, -0.3);
     $d(
-      `<h2>Pizza Hat · Shift ${p.shift}</h2><p>Customers order a pizza (with toppings), sometimes breadsticks with marinara, and a soda.</p><p><b>Dough</b>: click to grab, click to toss, click again as it comes down.<br><b>Prep</b>: place a base, <b>hold and shake the mouse</b> on sauce, then cheese, add toppings, slide onto the peel.<br><b>Oven</b>: load, then pull between raw and burnt.<br><b>Sodas</b>: hold a tap to pour, tap ICE if wanted, then CAP IT. Ring the counter bell to serve.</p>`,
+      `<h2>Pizza Hat · Day ${p.shift}</h2>${p.sb ? "<p><b>Sandbox</b>: full orders from day one and no rent.</p>" : ""}<p>Customers order a pizza (with toppings), sometimes breadsticks with marinara, and a soda.</p><p><b>Dough</b>: click to grab, click to toss, click again as it comes down.<br><b>Prep</b>: place a base, <b>hold and shake the mouse</b> on sauce, then cheese, add toppings, slide onto the peel.<br><b>Oven</b>: load, then pull between raw and burnt.<br><b>Sodas</b>: hold a tap to pour, tap ICE if wanted, then CAP IT. Ring the counter bell to serve.</p>`,
       "Open the shop",
       () => {
         I.live = !0;
@@ -5435,13 +5488,13 @@ var gx=performance.now(),Fn=0,_x=null,mm=0;function jx(i){requestAnimationFrame(
   }
   function pzOrder() {
     const p = PZ,
-      mx = Math.min(3, 1 + p.shift),
+      mx = p.sb ? 3 : Math.min(3, 1 + p.shift),
       nt = [0, 1, 1, 2, 2, 3][Q_(6)] % (mx + 1),
       tops = [...PZ_KEYS].sort(() => Math.random() - 0.5).slice(0, nt);
     return {
       tops,
-      sticks: Math.random() < 0.4 ? { cups: 1 + Q_(2) } : null,
-      drink: Math.random() < 0.65 ? { k: lo(Object.keys(fs).filter((k) => k !== "K.K Cherry")), ice: Math.random() < 0.7 } : null,
+      sticks: Math.random() < (p.sb ? 0.6 : 0.4) ? { cups: 1 + Q_(2) } : null,
+      drink: Math.random() < (p.sb ? 0.85 : 0.65) ? { k: lo(Object.keys(fs).filter((k) => k !== "K.K Cherry")), ice: Math.random() < 0.7 } : null,
     };
   }
   function pzSpawn() {
@@ -5454,7 +5507,7 @@ var gx=performance.now(),Fn=0,_x=null,mm=0;function jx(i){requestAnimationFrame(
     mdl.g.position.copy(Um);
     Xt.add(mdl.g);
     const o = pzOrder(),
-      max = 100 + o.tops.length * 14 + (o.sticks ? 25 : 0) + (o.drink ? 12 : 0),
+      max = Math.round((100 + o.tops.length * 14 + (o.sticks ? 25 : 0) + (o.drink ? 12 : 0)) * waitMul()),
       s = Ox[n];
     const b = me(Xt);
     ln(nm, 0.62, 0.19, "#fff6df", "#2b1408", b, 0, 0.12, 0);
@@ -5571,7 +5624,7 @@ var gx=performance.now(),Fn=0,_x=null,mm=0;function jx(i){requestAnimationFrame(
     let pay = (price * avg) / 100;
     avg >= 85 && (pay += price * 0.15 * pat);
     avg < 35 && (pay = 0);
-    pay = Math.round(pay * 100) / 100;
+    pay = Math.round(pay * earnMul() * 100) / 100;
     p.money += pay;
     p.earn += pay;
     p.served++;
@@ -5707,6 +5760,12 @@ var gx=performance.now(),Fn=0,_x=null,mm=0;function jx(i){requestAnimationFrame(
     if (kind === "cheese" && p.pz.sauce < 70) return gn("Sauce first");
     if (p.pz[kind] >= 100) return gn(kind === "sauce" ? "Plenty of sauce" : "Plenty of cheese");
     I.hold = "pz" + kind;
+    {
+      const sp = _n.prep.spot;
+      let dy = _n.prep.r - ft.yaw;
+      dy = Math.atan2(Math.sin(dy), Math.cos(dy));
+      ft.glide = { t: 0, dur: 0.3, from: [ft.x, ft.z, ft.yaw, ft.pitch], to: [sp.x, sp.z, ft.yaw + dy, -0.47] };
+    }
     pzSh = 0;
     p.sw = 0;
     Fe.click();
@@ -5918,7 +5977,7 @@ body:not(.pz) #pzbar,body:not(.pz) #pztk,body:not(.pz) #pzmini,body:not(.pz) #pz
       }
     };
     const t = Math.max(0, Math.ceil(p.clock));
-    set("pzbar", `Shift ${p.shift} · ${Math.floor(t / 60)}:${String(t % 60).padStart(2, "0")} · $${p.money.toFixed(2)}`);
+    set("pzbar", `Day ${p.shift} · ${Math.floor(t / 60)}:${String(t % 60).padStart(2, "0")} · $${p.money.toFixed(2)}`);
     /* tickets */
     const tk = Ce("#pztk");
     let h = "";
@@ -6074,15 +6133,7 @@ body:not(.pz) #pzbar,body:not(.pz) #pztk,body:not(.pz) #pzmini,body:not(.pz) #pz
       setTimeout(() => {
         if (!PZ) return;
         Fe.fanfare();
-        $d(
-          `<h2>Shift ${p.shift} closed</h2><p>Served: ${p.served} · Happy: ${p.happy} · Walked out: ${p.lost}</p><p>Earned this shift: $${p.earn.toFixed(2)}<br>Till: $${p.money.toFixed(2)}</p>`,
-          "Next shift",
-          () => {
-            p.over = !1;
-            I.live = !0;
-            pzNewShift();
-          },
-        );
+        pzShop();
       }, 600);
     }
     /* dough */
@@ -6187,7 +6238,7 @@ body:not(.pz) #pzbar,body:not(.pz) #pztk,body:not(.pz) #pzmini,body:not(.pz) #pz
     p.oven.forEach((s, i) => {
       if (!s) return;
       const was = s.b;
-      s.b += dt * (s.kind === "pizza" ? 7.2 : 10);
+      s.b += dt * (s.kind === "pizza" ? 7.2 : 10) * fryMul();
       const v = p.ovS[i];
       if (s.kind === "pizza") pzSync(v.pz, s.vis, s.b);
       else
