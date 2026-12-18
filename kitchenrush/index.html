@@ -4661,7 +4661,7 @@ var gx=performance.now(),Fn=0,_x=null,mm=0;function jx(i){requestAnimationFrame(
     ["mozz","Mozzarella","#ffffff","#000000","#f2d98a"],["pmozz","Pizza mozzarella","#fff0c0","#000000","#eccf7a"],["fmozz","Fresh mozzarella","#ffffff","#4a4640","#fff6e0"],["cheddar","Cheddar","#ffb04a","#000000","#f0a830"],["provo","Provolone","#fff3cf","#1a1710","#f6e9c0"],["parm","Parmesan","#ffffff","#2e2a1e","#f4e7b0"],["romano","Romano","#fffbe0","#26221a","#efe0a8"],["asiago","Asiago","#fff0b8","#1c1810","#f1dca0"],["feta","Feta","#ffffff","#55524a","#fffdf4"],["cream","Cream cheese","#ffffff","#504c44","#fffaf2"],["stringm","String mozzarella","#fff6d8","#1a1810","#fff4cc"],["cblend","Cheddar cheese blend","#ffc060","#000000","#eaa63a"],["jack","Monterey Jack","#ffffff","#201c12","#f8ecb8"],["pr","Parmesan-Romano seasoning blend","#fff4c8","#2a2618","#f2e5ac"],
   ].forEach((r, i) => (PZ_CHE[r[0]] = { n: r[1], t: r[2], e: r[3], c: r[4], d: 1 + i }));
   const PZ_KEYS = PZ_T.slice(0, 6).map((r) => r[0]); /* the six starter toppings keep their 3D bins */
-  const pzDay = () => (PZ ? (PZ.sb ? 99 : PZ.shift) : 1);
+  const pzDay = () => (PZ ? (PZ.sb ? 99 : Math.max(1, PZ.shift)) : 1);
   const pzUn = (o) => Object.keys(o).filter((k) => o[k].d <= pzDay());
   const pzStuffOn = () => pzDay() >= 10;
   const pzDesc = (o) => [PZ_SAU[o.sauce || "classic"].n, PZ_CHE[o.cheese || "mozz"].n + (o.stuff ? " + stuffed crust (" + PZ_CHE[o.stuff].n + ")" : ""), o.tops.length ? o.tops.map((k) => PZ_TOPS[k].n).join(", ") : "no toppings"].join(" | ") + " pizza";
@@ -6080,7 +6080,7 @@ var gx=performance.now(),Fn=0,_x=null,mm=0;function jx(i){requestAnimationFrame(
   }
   function pzDrawerRefresh() {
     if (!pzDr) return;
-    const p = PZ, fill = (id, o, first) => { const e = Ce("#" + id), cur = id === "pzdss" ? p && p.selS : id === "pzdcs" ? p && p.selC : p && p.selStuff; e.innerHTML = (first ? `<option value="">Plain crust</option>` : "") + pzUn(o).map((k) => `<option value="${k}">${o[k].n}</option>`).join(""); e.value = cur && o[cur] && o[cur].d <= pzDay() ? cur : first ? "" : e.options[0].value; if (p) { if (id === "pzdss") p.selS = e.value; else if (id === "pzdcs") p.selC = e.value; else p.selStuff = e.value || null; } };
+    const p = PZ, fill = (id, o, first) => { const e = Ce("#" + id), cur = id === "pzdss" ? p && p.selS : id === "pzdcs" ? p && p.selC : p && p.selStuff; e.innerHTML = (first ? `<option value="">Plain crust</option>` : "") + pzUn(o).map((k) => `<option value="${k}">${o[k].n}</option>`).join(""); e.value = cur && o[cur] && o[cur].d <= pzDay() ? cur : first || !e.options.length ? "" : e.options[0].value; if (p) { if (id === "pzdss") p.selS = e.value; else if (id === "pzdcs") p.selC = e.value; else p.selStuff = e.value || null; } };
     fill("pzdss", PZ_SAU); fill("pzdcs", PZ_CHE); fill("pzdst", PZ_CHE, !0);
     Ce("#pzdstl").style.display = pzStuffOn() ? "" : "none";
     const tb = Ce("#pzdt"); tb.innerHTML = "";
